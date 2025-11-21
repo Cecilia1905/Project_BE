@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <h4>File: {{ filename }}</h4>
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+  {% if data is none %}
+    <p>No data to display.</p>
+  {% else %}
+    {% if columns %}
+      <table class="table table-striped table-bordered">
+        <thead>
+          <tr>
+            {% for c in columns %}
+              <th>{{ c }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in data %}
+            <tr>
+              {% for c in columns %}
+                <td>{{ row[c] if c in row else "" }}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <pre>{{ data | tojson(indent=2) }}</pre>
+    {% endif %}
+  {% endif %}
+  <a class="btn btn-sm btn-secondary" href="{{ url_for('index') }}">Back</a>
+{% endblock %}

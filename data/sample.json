@@ -1,0 +1,4 @@
+[
+  {"id": 1, "farmer": "Pak Budi", "crop": "Jahe", "harvest_kg": 120, "price_per_kg": 8000},
+  {"id": 2, "farmer": "Ibu Sari", "crop": "Kunyit", "harvest_kg": 90, "price_per_kg": 7000}
+]

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <h3>Available data files</h3>
+  <p>Folder: <code>data/</code></p>
+  <ul class="list-group">
+    {% if files %}
+      {% for f in files %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ f }}
+          <div>
+            <a class="btn btn-sm btn-primary" href="{{ url_for('view_file', filename=f) }}">View</a>
+            {% if f.endswith('.json') %}
+              <a class="btn btn-sm btn-info" href="{{ url_for('json_keys', filename=f) }}">JSON Keys</a>
+            {% endif %}
+            <a class="btn btn-sm btn-secondary" href="{{ url_for('download_file', filename=f) }}">Download</a>
+          </div>
+        </li>
+      {% endfor %}
+    {% else %}
+      <li class="list-group-item">No files found in data/</li>
+    {% endif %}
+  </ul>
+{% endblock %}
